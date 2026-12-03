@@ -201,3 +201,138 @@ body {
   85%  { opacity: 1; }
   100% { opacity: 0; }
 }
+
+/* ========================================================
+   НОВОЕ: эффекты клика, комбо, комета, ярость
+   ======================================================== */
+
+/* Панель активных эффектов */
+.effects {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 28px;
+  margin-top: -8px;
+}
+.effect {
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  animation: effectIn 0.2s ease-out;
+}
+.effect.combo {
+  background: rgba(125, 249, 255, 0.12);
+  color: #7df9ff;
+  border: 1px solid rgba(125, 249, 255, 0.4);
+}
+.effect.frenzy {
+  background: rgba(255, 107, 53, 0.2);
+  color: #ff8c5a;
+  border: 1px solid rgba(255, 107, 53, 0.6);
+  animation: effectIn 0.2s ease-out, frenzyPulse 0.7s ease-in-out infinite;
+}
+@keyframes effectIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+@keyframes frenzyPulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(255, 107, 53, 0.3); }
+  50%      { box-shadow: 0 0 18px rgba(255, 107, 53, 0.9); }
+}
+
+/* Крит-текст */
+.float-text.crit {
+  color: #ffd700;
+  font-size: 26px;
+  text-shadow: 0 0 12px #ffa500, 0 0 24px #ffd700;
+  animation: floatUpCrit 1.2s ease-out forwards;
+}
+@keyframes floatUpCrit {
+  0%   { transform: translate(-50%, 0) scale(0.4); opacity: 1; }
+  20%  { transform: translate(-50%, -10px) scale(1.4); opacity: 1; }
+  100% { transform: translate(-50%, -90px) scale(1); opacity: 0; }
+}
+
+/* Частицы */
+.particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7df9ff;
+  pointer-events: none;
+  z-index: 99;
+  animation: particleFly 0.8s ease-out forwards;
+}
+.particle.crit {
+  width: 9px;
+  height: 9px;
+  background: #ffd700;
+  box-shadow: 0 0 10px #ffd700, 0 0 20px #ffa500;
+}
+@keyframes particleFly {
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* Тряска экрана */
+@keyframes shakeIt {
+  0%, 100% { transform: translate(0, 0); }
+  25%      { transform: translate(-5px, 3px); }
+  50%      { transform: translate(5px, -3px); }
+  75%      { transform: translate(-3px, -4px); }
+}
+body.shake { animation: shakeIt 0.32s ease-in-out; }
+
+/* Золотая комета */
+.comet {
+  position: fixed;
+  font-size: 48px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 150;
+  padding: 0;
+  line-height: 1;
+  animation: cometFloat 2s ease-in-out infinite, cometGlow 1s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px #ffd700);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.comet:hover { transform: scale(1.15); }
+@keyframes cometFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
+}
+@keyframes cometGlow {
+  0%, 100% { filter: drop-shadow(0 0 15px #ffd700); }
+  50%      { filter: drop-shadow(0 0 40px #ffa500) brightness(1.2); }
+}
+
+/* Подсветка CPS и clickPower во время ярости */
+.stat-value.frenzy {
+  color: #ff8c5a;
+  text-shadow: 0 0 12px rgba(255, 107, 53, 0.8);
+}
+#clickPower.frenzy { color: #ff8c5a; }
+
+/* Индикатор комбо на самой кнопке */
+.click-btn .combo-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  padding: 4px 10px;
+  background: linear-gradient(135deg, #7df9ff, #4b0082);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 0 12px rgba(125, 249, 255, 0.7);
+  animation: effectIn 0.15s ease-out;
+  pointer-events: none;
+}
+.click-btn { position: relative; }
